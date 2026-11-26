@@ -1,13 +1,12 @@
 CACHE MANIFEST
-# rev-offline-ui-fix-1793665538355
+# v-2.4b18.14-20261126-r2-progamedz
 
 CACHE:
+index.html
 style.css
+goldhen_2.4b18.14.bin
 logo_raw.png
 logo2.jpeg
-flag.png
-goldhen_2.4b18.10.bin
-index.html
 css/lapse.js
 css/loader.js
 css/main.js

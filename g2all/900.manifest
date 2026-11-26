@@ -1,13 +1,12 @@
-CACHE MANIFEST 
-# rev-offline-ui-fix-1793665537146
+CACHE MANIFEST
+# v-2.4b18.14-20261126-r2-progamedz
 
-CACHE: 
+CACHE:
+index.html
 style.css
+goldhen_2.4b18.14.bin
 logo_raw.png
 logo2.jpeg
-flag.png
-goldhen_2.4b18.10.bin
-index.html
 900/alert.js
 900/config.js
 900/lapse.js
@@ -31,5 +30,5 @@ index.html
 900/rop/900.js
 900/rop/950.js
 
-NETWORK: 
-* 
+NETWORK:
+*
