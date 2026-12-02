@@ -3,132 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by PRO-GAME - Offline Cache</title>
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by PRO-GAME</title>
 <link rel="stylesheet" href="style.css">
-<style>
-  :root {
-    --bg-main: #060709;
-    --bg-header: #0a0c10;
-    --bg-card: rgba(10, 12, 16, 0.94);
-    --border-color: rgba(0, 180, 255, 0.40);
-    --accent-color: #00c8ff;
-    --accent-light: #00e5ff;
-    --accent-glow: rgba(0, 200, 255, 0.50);
-    --text-white: #ffffff;
-    --text-muted: #cbd5e1;
-    --text-dim: #94a3b8;
-    --status-ok: #00e5ff;
-    --status-warn: #38bdf8;
-    --status-bad: #ff4d4d;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    background: var(--bg-main) !important;
-    background-image:
-      radial-gradient(circle at 50% 0%, rgba(0, 200, 255, 0.50) 0%, transparent 55%),
-      radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.04) 0%, transparent 45%) !important;
-    color: var(--text-white);
-    font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  #brand {
-    text-align: center;
-    padding: 10px 16px;
-    background: var(--bg-header);
-    border-bottom: 2px solid var(--accent-color);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 16px var(--accent-glow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .brand-side {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .brand-logo-link {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-  }
-
-  .brand-logo {
-    width: 75px !important;
-    height: 75px !important;
-    border-radius: 50%;
-    border: 2.5px solid var(--accent-color);
-    box-shadow: 0 0 18px var(--accent-glow);
-    object-fit: cover;
-    vertical-align: middle;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .brand-logo:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 25px var(--accent-glow);
-  }
-
-  .btn-tiktok {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--accent-light);
-    border: 1.5px solid var(--accent-color);
-    border-radius: 22px;
-    padding: 7px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: 0.03em;
-    transition: all 0.25s ease;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  }
-
-  .btn-tiktok:hover {
-    background: var(--accent-color);
-    color: #000000;
-    border-color: #ffffff;
-    box-shadow: 0 0 20px var(--accent-glow);
-    transform: translateY(-2px);
-  }
-
-  .btn-tiktok svg { vertical-align: middle; }
-
-  #brand b {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.15em;
-    color: var(--text-white);
-    text-transform: uppercase;
-    vertical-align: middle;
-  }
-
-  #msgs {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--accent-light);
-    margin: 75px auto 20px;
-    text-shadow: 0 0 16px var(--accent-glow);
-    padding: 0 16px;
-  }
-  .sub-note {
-    font-size: 15px;
-    color: var(--text-muted);
-    margin-bottom: 24px;
-  }
-</style>
 </head>
 <body>
 <div id="brand">
@@ -153,41 +29,51 @@
   </div>
 </div>
 
+<h1 class="main-title">PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by PRO-GAME</h1>
+<div class="divider"></div>
+
+<div class="status-panel">
+  <h1 id="msgs">Starting Cache Installation...</h1>
+</div>
+
+<div class="credits">
+  Special Thanks to:
+  <a href="https://twitter.com/_AlAzif">_AlAzif</a>
+  ChendoChap
+  <a href="https://x.com/Kameleonre_">@Kameleonre_</a>
+  SiSTR0 Abc
+</div>
+
 <script>
-history.replaceState(null, null, 'index.html');
+history.replaceState(null, null, "index.html");
 var histlength = history.length;
 history.go(-histlength);
 
-function DLProgress(e) {
-  var percent = Math.round(e.loaded / e.total * 100);
-  window.msgs.innerHTML = "Installing Offline Cache (5.05 / 5.07): " + percent + "%";
+function setMsg(html) {
+  var m = document.getElementById("msgs");
+  if (m) m.innerHTML = html;
 }
-
+function DLProgress(e) {
+  var Percent = Math.round(e.loaded / e.total * 100);
+  setMsg("Installing Offline Cache: " + Percent + "%");
+}
 function DisplayCacheProgress() {
-  window.msgs.innerHTML = "Cache Installed Successfully ✔";
+  setMsg("Cache Installed Successfully &#10004;");
   setTimeout(function () {
-    window.msgs.innerHTML = "Now Close And Re-Open Your Browser ...";
+    setMsg("Now Close And Re-Open Your Browser ...");
   }, 1500);
 }
-
 if (window.applicationCache) {
   window.applicationCache.addEventListener("progress", DLProgress, false);
-  window.applicationCache.oncached = function (e) { DisplayCacheProgress(); };
-  window.applicationCache.onupdateready = function (e) {
-    try { window.applicationCache.swapCache(); } catch (err) {}
+  window.applicationCache.oncached = function () { DisplayCacheProgress(); };
+  window.applicationCache.onupdateready = function () {
+    try { window.applicationCache.swapCache(); } catch (e) {}
     DisplayCacheProgress();
   };
-  window.applicationCache.onerror = function (e) {
-    window.msgs.innerHTML = "Error Installing Cache! - Clear and Re-Open Your Browser ...";
+  window.applicationCache.onerror = function () {
+    setMsg("Error Installing Cache! - Clear and Re-Open Your Browser ...");
   };
-} else {
-  document.addEventListener("DOMContentLoaded", function () {
-    window.msgs.innerHTML = "Offline Cache Unavailable in this Browser";
-  });
 }
 </script>
-
-<h1 id="msgs">Starting Cache Installation (5.05 / 5.07)...</h1>
-<div class="sub-note">Hosted by <b>PRO-GAME</b> &middot; Saving files for offline GoldHEN use</div>
 </body>
 </html>
