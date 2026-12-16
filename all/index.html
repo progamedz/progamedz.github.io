@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by PRO-GAME</title>
+<title>PS4 [5.05] 7.00 - 14.04 FW GoldHEN Host by PRO-GAME</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,9 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 if (isPS4 && window.applicationCache && window.applicationCache.status == "0") {
-  if (fwNum == 5.05 || fwNum == 5.07) {
+  if (fwNum == 14.04) {
+    window.location.replace("../1404/index.html");
+  } else if (fwNum == 5.05 || fwNum == 5.07) {
     window.location.replace("cache505.html");
   } else if (fwNum >= 7.00 && fwNum <= 8.52) {
     window.location.replace("cache700.html");
@@ -51,7 +53,7 @@ if (isPS4 && window.applicationCache && window.applicationCache.status == "0") {
   </div>
 </div>
 
-<h1 class="main-title">PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by PRO-GAME</h1>
+<h1 class="main-title">PS4 [5.05] 7.00 - 14.04 FW GoldHEN Host by PRO-GAME</h1>
 <div class="divider"></div>
 
 <div class="status-panel">
@@ -101,7 +103,9 @@ function onScriptError() {
 }
 
 if (!isPS4) {
-  if (msgs) msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+  if (msgs) msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.04";
+} else if (fwNum == 14.04) {
+  window.location.replace("../1404/index.html");
 } else if (!window.applicationCache || window.applicationCache.status != "0") {
   if (fwNum == 5.05 || fwNum == 5.07) {
     var script = document.createElement("script");
