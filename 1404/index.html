@@ -128,7 +128,7 @@
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
         b.disabled=false;b.textContent="JB";s.textContent="";
-        try{b.focus();}catch(e){}
+        try{b.focus();}catch(e){} setTimeout(function(){ try{b.click();}catch(e){} }, 150);
       }
     });
     if(waited>240000&&!armed){

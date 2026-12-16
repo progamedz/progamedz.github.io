@@ -17,6 +17,8 @@ var fwNum = parseFloat(fwVersion);
 if (isPS4 && window.applicationCache && window.applicationCache.status == "0") {
   if (fwNum == 14.04) {
     window.location.replace("1404/index.html");
+  } else if (fwNum == 6.72) {
+    window.location.replace("672/index.html");
   } else if (fwNum == 5.05 || fwNum == 5.07) {
     window.location.replace("cache505.html");
   } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -103,9 +105,11 @@ function onScriptError() {
 }
 
 if (!isPS4) {
-  if (msgs) msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.04";
+  if (msgs) msgs.innerHTML = "Only for PS4 with Firmware 5.05, 6.72 and 7.00 to 14.04";
 } else if (fwNum == 14.04) {
   window.location.replace("1404/index.html");
+} else if (fwNum == 6.72) {
+  window.location.replace("672/index.html");
 } else if (!window.applicationCache || window.applicationCache.status != "0") {
   if (fwNum == 5.05 || fwNum == 5.07) {
     var script = document.createElement("script");
