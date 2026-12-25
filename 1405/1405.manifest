@@ -1,0 +1,11 @@
+CACHE MANIFEST
+# progamedz-20261203-v1-1405
+
+CACHE:
+index.html
+goldhen.bin
+netlify-hud.js
+rpc_worker.js
+
+NETWORK:
+*

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html manifest="1405.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 14.05 GoldHEN Host by PRO-GAME</title>
+<style>
+  body { margin:0; min-height:100vh; background:#060709; color:#fff; font:18px/1.5 "Segoe UI",Arial,sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  h1 { color:#00e5ff; font-size:26px; }
+</style>
+</head>
+<body>
+<h1 id="msgs">Starting 14.05 Offline Cache Installation...</h1>
+<script>
+history.replaceState(null, null, "index.html");
+var histlength = history.length;
+history.go(-histlength);
+function setMsg(t) { var m = document.getElementById("msgs"); if (m) m.innerHTML = t; }
+if (window.applicationCache) {
+  window.applicationCache.addEventListener("progress", function(e) {
+    setMsg("Installing 14.05 Offline Cache: " + Math.round(e.loaded / e.total * 100) + "%");
+  }, false);
+  window.applicationCache.oncached = function() {
+    setMsg("14.05 Cache Installed Successfully &#10004;");
+    setTimeout(function() { setMsg("Now Close And Re-Open Your Browser ..."); }, 1500);
+  };
+  window.applicationCache.onupdateready = function() {
+    try { window.applicationCache.swapCache(); } catch(e) {}
+    setMsg("14.05 Cache Updated &#10004;");
+    setTimeout(function() { setMsg("Now Close And Re-Open Your Browser ..."); }, 1500);
+  };
+  window.applicationCache.onerror = function() {
+    setMsg("Error Installing Cache! - Clear and Re-Open Your Browser ...");
+  };
+}
+</script>
+</body>
+</html>
